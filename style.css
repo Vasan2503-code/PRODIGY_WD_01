@@ -1,0 +1,117 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: transparent;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        /* Hover underline animation */
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Active link style */
+        .nav-links li a.active {
+            color: yellow;
+        }
+
+        /* Change navbar on scroll */
+        nav.scrolled {
+            background-color: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Hamburger menu (hidden on desktop) */
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 60px;
+                right: -100%;
+                background: rgba(0, 0, 0, 0.9);
+                flex-direction: column;
+                width: 200px;
+                text-align: center;
+                padding: 20px 0;
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.show {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* Section styling for demo */
+        section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+        }
+
+        #home { background: #3498db; }
+        #services { background: #2ecc71; }
+        #about { background: #e67e22; }
+        #contact { background: #9b59b6; }
